@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Looking for Flags? Visit this website, where you can search up flags easily.">
+    <link rel="icon" type="image/x-icon" href="Icons/Icon.png">
+    <title> Flag Searcher </title>
+    <link rel="stylesheet" href="FlagSearcher_style.css">
+    <script src="FlagSearcher_interaction.js" defer></script>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="main-header-background">
+            <img src="Icons/Icon.png" alt="" class="main-header-img">
+            <div class="main-header-sideborder">
+                <h1> <span> <img src="Icons/Flag.png" alt="" class="main-header-span"> </span> <strong> FLAG SEARCHER </strong> <span> <img src="Icons/MagnifyingGlass.png" alt="" class="main-header-span"> </span> </h1>
+                <p id="para-1"> Looking for something different? </p>
+                <p id="para-2"> Explore places to visit! </p>
+                <p id="para-3"> Start your Journer Here! </p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 1ST SECTION  -->
+    <main class="main-section">
+        <section class="main-section-background">
+            <p class="eyebrow"> Know more about our website first! </p>
+            <div class="main-section-border-h1">
+                <h1> <b> WELCOME TO OUR WEBSITE! </b> <span> </h1>
+            </div>
+            <h2> About Flag Searcher </h2>
+            <p class="main-section-para1"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Et laborum temporibus deserunt placeat minus quasi possimus saepe, quae animi ea nesciunt molestiae aliquid adipisci. Eaque eligendi labore ut alias eius. </p>
+        </section>
+
+    </main>
+    
+    <section class="background-searchbar">
+        <div class="border-search">
+            <h2>Search a Country</h2>
+            <p><small>Search a country you want to Explore!</small></p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Enter country name...">
+                <button onclick="searchCountry()">
+                    <img src="Icons/search.png" alt="Search" class="search-icon">
+                </button>
+            </div>
+        </div>
+    </section>
+            
+    <section>
+    <div id="resultBox">
+            <div class="content" id="country-results">
+                <h2 class="countryname" id="country-name">Country Name</h2>
+                <p id="country-tagline"> </p>
+                <img class="countryimg" id="country-flag" src="Flag_Pictures/Taiwan.webp" alt="">
+                <p id="flag-caption"></p>
+            </div>
+            <div class="about-panel" id="about">
+                <div class="about-intro" aria-live="polite">
+                    <p class="eyebrow">A CLOSER LOOK</p>
+                    <h2> About <span id="about-country-name"> Taiwan </span></h2>
+                    <p id="country-about">Taiwan blends a rich cultural heritage with lively modern cities, welcoming visitors with an island spirit all its own.</p>
+                </div>
+                <div class="fact-grid">
+                    <article class="fact-card">
+                        <img id="geography-image" src="Flag_Geography/Taiwan.webp" alt="Scenery in Taiwan">
+                        <div class="fact-copy">
+                            <p class="fact-number">01 / PLACE</p>
+                            <h3>Geography</h3>
+                            <p id="geography-text">A mountainous island in East Asia, known for forested peaks, a rugged coastline, and lively urban centers.</p>
+                        </div>
+                    </article>
+                    <article class="fact-card">
+                        <img id="population-image" src="Flag_Population/Taiwan.webp" alt="People in Taiwan">
+                        <div class="fact-copy">
+                            <p class="fact-number">02 / PEOPLE</p>
+                            <h3>Population</h3>
+                            <p id="population-text">About 23.4 million people call Taiwan home.</p>
+                        </div>
+                    </article>
+                    <article class="fact-card">
+                        <img id="language-image" src="Flag_Language/Taiwan.webp" alt="Language and culture in Taiwan">
+                        <div class="fact-copy">
+                            <p class="fact-number">03 / WORDS</p>
+                            <h3>Language</h3>
+                            <p id="language-text">Mandarin Chinese is widely used; Taiwanese Hokkien, Hakka, and Indigenous languages are also spoken.</p>
+                        </div>
+                    </article>
+                </div>
+                <p class="data-note">Population figures are approximate. Country details are provided as a quick introduction.</p>
+            </div>
+    </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-contact">
+                    <p class="eyebrow">Contact</p>
+                    <h3> CONNECT WITH US </h3>
+                    <p style="font-size: clamp(6px, 3vw, 15px);"> If you have a concern or question in our website, don't hesistate to contact us! </p>
+                </div>
+                <nav aria-label="Social links">
+                    <!-- Each card groups the platform icon, name, and account label. -->
+                    <ul class="footer-social-links">
+                        <li>
+                            <a href="https://www.instagram.com/">
+                                <span class="footer-social-icon"> <img src="Icons/instagram.png" alt=""> </span>
+                                <span class="footer-social-name"> Instagram </span>
+                                <span class="footer-social-account"> Keen Philip Narvarte </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/">
+                                <span class="footer-social-icon"> <img src="Icons/facebook.png" alt=""> </span>
+                                <span class="footer-social-name"> Facebook </span>
+                                <span class="footer-social-account"> Erwin Batas </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://discord.com/">
+                                <span class="footer-social-icon"> <img src="Icons/discord.png" alt=""> </span>
+                                <span class="footer-social-name"> Discord</span>
+                                <span class="footer-social-account"> Erwin Batas </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://telegram.org/">
+                                <span class="footer-social-icon"> <img src="Icons/telegram.png" alt=""> </span>
+                                <span class="footer-social-name"> Telegram </span>
+                                <span class="footer-social-account"> Erwin Batas </span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <form class="footer-message-form">
+                <h3>Send a message</h3>
+                <label for="footer-name">Name</label>
+                <input id="footer-name" name="name" type="text" autocomplete="name" required>
+
+                <label for="footer-email">Email</label>
+                <input id="footer-email" name="email" type="email" autocomplete="email" required>
+
+                <label for="footer-message">Message</label>
+                <textarea id="footer-message" name="message" rows="4" required></textarea>
+
+                <button type="submit">Send message</button>
+                <p class="footer-form-status" id="footer-form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <br>
+        <div class="outro-border">   
+            <h4 class="outro"> Thank you for visiting our Website! </h4>
+        </div>
+        <p class="footer-credit"> Handled with care | Created by Gaters</p>
+    </footer>
+    <script>
+
+    </script>
+</body>
+</html>

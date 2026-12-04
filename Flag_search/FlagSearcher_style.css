@@ -1,0 +1,603 @@
+@import url('https://fonts.googleapis.com/css2?family=Redaction:ital,wght@0,400;0,700;1,400&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --green: #5D866C;
+    --brownswick-green: #344E41;
+    --brown: #C2A68C;
+    --beige: #E6D8C3;
+    --white: #F5F5F0;
+    --black: #071B2B;
+    --teal: #167D8D;
+    --navy-blue: #000080;
+    --mint: #B9E4E8;
+    --gray: #EEEEEE;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: times new roman, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.main-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(24px, 5vw, 48px) 16px; /* Clamp (min, preferred, max) */
+    min-height: 29vh;
+    background-image: linear-gradient(var(--brownswick-green), var(--green), var(--green)); 
+    border: 5px dashed var(--brown);
+}
+
+.main-header-background {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    background-image: linear-gradient(#100C08, #5F4036);
+    border: 2px solid var(--brown);
+    width: min(100%, 1100px); /* parent's width to fit smaller screens*/
+    height: auto;
+    padding: clamp(16px, 3vw, 32px);
+    filter: drop-shadow(1px 1px 15px var(--beige)); /* shadow right, shifts to down, blur radius, color */
+    transition: 0.35s ease;
+}
+
+.main-header-background:hover {
+    transform: scale(1.10);  /* Enlarges the image to 118% of its original size (a 18% zoom-in effect) */
+}
+
+.main-header-sideborder {
+    border-left: 2px solid black;
+    padding-left: clamp(16px, 3vw, 32px);
+}
+
+.main-header h1 {
+    font-size: clamp(24px, 4.5vw, 50px);
+    color: var(--beige);
+    background-image: linear-gradient(120deg, #e6ccb2, #ddb892, #b08968);
+    background-clip: text;
+    color: transparent;
+    /* Prevents the gradient from stretching across empty block space */
+    display: inline-block;
+}
+
+.main-header-span {
+    height: clamp(24px, 4.5vw, 50px);
+}
+
+.main-header-img {
+    width: clamp(80px, 15vw, 140px);
+    height: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 1);
+    filter: drop-shadow(1px 1px 10px var(--gray)); /* shadow right, shifts to down, blur radius, color */
+    transition: 0.35s ease; /* Smoothly animates changes over 0.35 seconds, starting slow, speeding up, and ending slow. */
+}
+
+.main-header-img:hover {
+    transform: scale(1.18);  /* Enlarges the image to 110% of its original size (a 10% zoom-in effect) */
+}
+
+.main-header #para-1 {
+    font-size: clamp(18px, 2.5vw, 30px);
+    background-image: linear-gradient(90deg, #ccd5ae, #e9edc9, #faedcd);
+    background-clip: text; /* clip the background to the text */
+    color: transparent; /* Make the text transparent so the background shows through */
+    display: inline-block;
+}
+
+.main-header #para-2 {
+    font-size: clamp(18px, 2.1vw, 25px);
+    background-image: linear-gradient(90deg, #ccd5ae, #e9edc9, #faedcd);
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.main-header #para-3 {
+    font-size: clamp(16px, 1.7vw, 20px);
+    background-image: linear-gradient(90deg, #ccd5ae, #e9edc9, #faedcd);
+    background-clip: text;
+    color: transparent;
+}
+
+/* Responsiveness */
+
+@media (max-width: 560px) { 
+    .main-header-background {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .main-header-sideborder {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .main-section {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+.main-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    padding: clamp(24px, 5vw, 48px) 16px; /* Clamp (min, preferred, max) */
+    min-height: 29vh;
+    background-image: linear-gradient(120deg, #0f2027 0%, #203a43 40%, #2c5364 75%, #4ca1af 90%, #71b280 100%); 
+    border-bottom: 5px solid var(--mint);
+}
+
+.main-section-background {
+    display: block;
+    justify-items: center;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    background-image: linear-gradient(120deg, #00c5ff, #00d2ff, #00dfff, #00ecff, #00f9ff);
+    border: 2px solid var(--navy-blue);
+    width: min(100%, 1100px); /* parent's width to fit smaller screens*/
+    height: auto;
+    padding: clamp(16px, 3vw, 32px);
+    filter: drop-shadow(1px 1px 15px var(--mint)); /* shadow right, shifts to down, blur radius, color */
+    transition: 0.35s ease;
+}
+
+.main-section-background:hover {
+    transform: scale(1.10);  /* Enlarges the image to 110% of its original size (a 10% zoom-in effect) */
+}
+
+.main-section h1 {
+    font-size: clamp(24px, 4.5vw, 50px);
+    background-image: linear-gradient(90deg, #000B18, #00172D, #00264D, #02386E, #00498D, #0052A2);
+    background-clip: text;
+    color: transparent;
+    justify-self: center;
+}
+
+.main-section-border-h1 {
+    border: 2px solid var(--black);
+    border-radius: 40px;
+    padding: 10px;
+}
+
+.main-section-border-h1:hover {
+    background-color: var(--mint)
+}
+
+.main-section h2 {
+    font-size: clamp(17px, 3.5vw, 40px);
+    color: var(--teal);
+    padding: 10px;   
+}
+
+.main-section-para1{
+    font-size: clamp(15px, 2vw, 22px);
+    text-align: center;
+    color: var(--navy-blue);
+    padding: 10px;
+}
+
+.eyebrow {
+    margin: 0 0 13px;
+    color: var(--gray);
+    font-size: .72rem;
+    justify-self: left;
+    text-decoration: underline;
+}
+
+.background-searchbar {
+    border: 2px solid black;
+    min-height: 35vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: linear-gradient(#056608,#147917,#248D27,#33A036, #43B446,#52C755);
+}
+
+.border-search {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    object-fit: cover;
+    border-radius: 50px;
+    border:3px solid rgb(255, 255, 255);
+    box-shadow: 15px 10px 8px rgb(243, 255, 8);
+}
+        
+
+/* Flex container to hold input and button together cleanly */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    position: relative;
+}
+
+#searchInput {
+    width: 80%;
+    padding: 12px 20px;
+    padding-right: 60px; /* Space for the button inside or next to it */
+    font-size: 16px;
+    background-image: linear-gradient(to right, #c2ffd5, #abd3ff);
+    color: #2b1b17;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+#searchInput:hover {
+    box-shadow: #056608;
+}
+
+button {
+    position: absolute;
+    right: 12%; /* Positions button nicely inside the right side of the input */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    width: 30px;
+    height: 30px;  
+}
+
+#resultBox {
+    margin: 10px auto;
+    width: auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    display: none;
+    text-align: left;
+}
+
+/* Flag result */
+.border-nameimg {
+    width: auto;
+    border: 2px var(--brownswick-green) solid;
+    background-color: var(--brown);
+}
+
+.content {
+    min-height: 50vh;
+    width: 100%;
+    padding: 30px 16px;
+    background-color: var(--navy-blue);
+    position: relative;
+    border-bottom-style: solid;
+    border-bottom-width: 3px;
+    border-bottom-color: var(--black);
+    color: var(--brown);
+    font-size: larger;
+    text-align: center;
+}
+
+.countryname {
+    margin-bottom: 8px;
+}
+
+#country-tagline,
+#flag-caption {
+    margin: 8px 0 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+.countryimg {
+    max-width: auto;
+    width: 30%;
+    height: 60%;
+    object-fit: cover;
+    justify-self: center;
+    border-radius: 12px;
+    border: 4px solid var(--brown);
+}
+
+/* ABOUT PANEL*/
+.about-panel {
+    max-width: 1100px;
+    margin: 42px auto;
+    padding: 30px;
+    border: 1px solid #e4ddce;
+    border-radius: 16px;
+    background: var(--white);
+}
+
+.about-intro {
+    max-width: 710px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.about-intro h2 {
+    font-size: 2.5rem;
+    color: greenyellow;
+}
+
+.about-intro h2 span {
+    color: green;
+}
+
+.about-intro > p:last-child {
+    margin: 12px auto 0;
+    color: #626779;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    overflow: hidden;
+    border: 1px solid #e4ddce;
+    border-radius: 15px;
+    background: var(--white);
+}
+
+.fact-card > img {
+    width: 100%;
+    height: 185px;
+    display: block;
+    object-fit: cover;
+    background: var(--beige);
+}
+
+.fact-copy {
+    padding: 20px 21px 22px;
+}
+
+.fact-number {
+    margin: 0 0 6px;
+    color: #ae583f;
+    font-size: .65rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.fact-copy h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -.035em;
+}
+
+.fact-copy > p:last-child {
+    margin: 8px 0 0;
+    color: #626779;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.data-note {
+    margin-top: 20px;
+    color: #626779;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: .8rem;
+    text-align: center;
+}
+
+
+/* FOOTER STYLE */
+
+.site-footer {
+    padding: 32px 16px 16px;
+    color: var(--white);
+    background-image: linear-gradient(120deg, var(--brownswick-green), var(--green));
+    border-top: 5px solid var(--mint);
+}
+
+.footer-content {
+    display: grid; /* Turns the container into a CSS Grid layout so its direct children become grid items */
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); /* Creates 2 columns: the first takes 40% (0.8fr) of the space and the second takes 60% (1.2fr). 
+   Using minmax(0, ...) lets the columns shrink all the way down to 0px if needed, preventing wide content (like long text or images) from blowing out the layout. */
+    align-items: start; /* Aligns items to the top edge of their grid cells instead of stretching them to match the tallest column */
+    gap: 24px;
+    width: min(100%, 1100px);
+    margin: 0 auto;
+}
+
+.footer-info {
+    display: grid;
+    gap: 24px;
+}
+
+.footer-contact h3 {
+    color: var(--beige);
+    font-size: clamp(20px, 3vw, 30px);
+}
+
+.footer-social-links {
+    /* Two columns fit the footer and collapse into narrower cards as space shrinks. */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    width: 100%;
+}
+
+.footer-social-links a {
+    display: flex;
+    flex-direction: column; /* Stacks flex items vertically from top to bottom instead of side-by-side in a row. */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 140px;
+    padding: 16px 10px;
+    border: 1px solid var(--brown);
+    border-radius: 12px;
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere; /* Allows long, unbreakable strings of text (like long URLs or continuous characters) 
+   to break at any point so they wrap onto the next line instead of overflowing the container. 
+   Unlike "break-word", it also factors these break points into the element's minimum content width. */
+}
+
+.footer-social-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+}
+
+.footer-social-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.footer-social-account {
+    color: var(--gray);
+    font-size: 0.75rem;
+}
+
+.footer-social-links a:hover,
+.footer-social-links a:focus-visible {
+    color: var(--black);
+    background-color: var(--mint);
+}
+
+.footer-social-links a:hover .footer-social-account,
+.footer-social-links a:focus-visible .footer-social-account {
+    color: var(--black);
+}
+
+.footer-message-form {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--brown);
+    border-radius: 8px;
+    background-color: rgba(7, 27, 43, 0.25);
+}
+
+.footer-message-form h3 {
+    margin-bottom: 4px;
+    color: var(--beige);
+    font-size: clamp(18px, 2.5vw, 24px);
+}
+
+.footer-message-form label {
+    font-size: 0.9rem;
+}
+
+.footer-message-form input,
+.footer-message-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--brown);
+    border-radius: 4px;
+    background-color: var(--white);
+    color: var(--black);
+    font-size: 1rem;
+}
+
+.footer-message-form textarea {
+    resize: vertical;
+}
+
+.footer-message-form input:focus-visible,
+.footer-message-form textarea:focus-visible,
+.footer-message-form button:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+    filter: drop-shadow(1px 1px 10px var(--gray)); /* shadow right, shifts to down, blur radius, color */
+}
+
+.footer-message-form button {
+    justify-self: start;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--mint);
+    color: var(--black);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.footer-message-form button:hover {
+    background-color: var(--beige);
+}
+
+.footer-form-status {
+    font-size: 0.85rem;
+}
+
+.footer-credit {
+    width: min(100%, 1100px);
+    margin: 24px auto 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--brown);
+    color: var(--gray);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.outro-border {
+    border: 3px solid transparent;
+    border-radius: 50px;
+    padding: 15px 45px;
+    filter: drop-shadow(1px 1px 10px var(--gray)); /* shadow right, shifts to down, blur radius, color */
+    background:
+        linear-gradient(to right, var(--brownswick-green), var(--green), var(--navy-blue), var(--teal), var(--brownswick-green)) padding-box,
+        linear-gradient(to left, var(--brownswick-green), var(--green), var(--navy-blue), var(--teal), var(--brownswick-green)) border-box;
+    background-size: 300% 100%, 300% 100%;  /* Stretches both background gradients to 300% width (and 100% height) so there is extra canvas to slide across */
+    background-position: 0% 50%, 0% 50%;  /* Starts both gradients aligned to the far-left edge (0% horizontal, 50% vertical) */
+    animation: animate-background-border-gradient 3s linear infinite; /* Runs the "animate-background-border-gradient" keyframes over 3 seconds at a steady speed (linear), looping forever (infinite) */
+}
+
+/* Defines the movement for the border and inner background gradients */
+@keyframes animate-background-border-gradient {
+    /* Slides both gradients from their starting 0% position to the far-right edge (100% horizontal), 
+       creating a continuous color-shifting effect across both the fill and border */
+    to {
+        background-position: 100% 50%, 100% 50%;
+    }
+}
+
+.outro {
+    text-align: center;
+    font-size: clamp(22px, 8.5vw, 45px);
+    justify-self: center;
+    background-size: 200%;
+    background-image: linear-gradient(to right, #26D701, #4DED30 , #7AD7F0, #92DFF3);
+    background-clip: text;
+    color: transparent;
+    animation: animate-gradient 3s linear infinite;
+}
+
+@keyframes animate-gradient {
+    to {
+        background-position: 200%;
+    }
+}
+
+ @media (max-width: 480px) {
+     .background-searchbar {
+         min-height: 30vh;
+         padding: 16px;
+     }
+
+     .border-search {
+         padding: 20px 16px 24px;
+     }
+ }
+ 
