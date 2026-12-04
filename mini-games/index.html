@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Government Knowledge Quiz</title>
+</head>
+
+<body>
+
+    <div class="login-container" id="login-container">
+        <form class="login-box" id="login-form">
+            <h1>Student Login</h1>
+            <p>Enter your details to start the quiz.</p>
+
+            <label for="student-name">Student Name</label>
+            <input
+                id="student-name"
+                name="studentName"
+                type="text"
+                autocomplete="name"
+                required
+            >
+
+            <label for="student-section">Section</label>
+            <input
+                id="student-section"
+                name="studentSection"
+                type="text"
+                required
+            >
+
+            <label for="grade-level">Grade Level</label>
+            <select id="grade-level" name="gradeLevel" required>
+                <option value="" selected disabled>Select grade level</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
+            </select>
+
+            <button type="submit">Start Quiz</button>
+        </form>
+    </div>
+
+    <!-- QUIZ HEADER -->
+
+    <div class="quiz">
+
+        <div class="hiding">
+
+            <h1>Government Knowledge Quiz</h1>
+
+            <p>Republic of the Philippines</p>
+
+            <p id="student-info"></p>
+
+        </div>
+
+    </div>
+
+    <!-- RESULT PANEL -->
+
+    <div class="win">
+
+        <h1 id="result-title">Quiz Complete</h1>
+
+        <section
+            id="scoreboard"
+            class="scoreboard"
+            aria-labelledby="scoreboard-title"
+            hidden
+        >
+
+            <h2 id="scoreboard-title">Your Score</h2>
+
+            <dl>
+
+                <dt>Correct Answers</dt>
+                <dd id="correct-total">0</dd>
+
+                <dt>Incorrect Answers</dt>
+                <dd id="incorrect-total">0</dd>
+
+                <dt>Final Score</dt>
+                <dd id="final-score">0</dd>
+
+                <dt>Percentage</dt>
+                <dd id="score-percentage">0%</dd>
+
+            </dl>
+
+        </section>
+
+        <button id="try-again" class="btn nxt" type="button">
+            Play Again
+        </button>
+
+    </div>
+
+    <!-- QUIZ QUESTIONS -->
+
+    <div class="box">
+
+        <div class="quiz-status">
+
+            <span id="progress">Question 1 of 20</span>
+
+            <span id="score">Score: 0</span>
+
+        </div>
+
+        <div class="ques">
+
+            <h3 id="questions"></h3>
+
+        </div>
+
+        <div class="box1" role="button" tabindex="0" aria-pressed="false">
+            A:
+            <p class="box2"></p>
+        </div>
+
+        <div class="box1" role="button" tabindex="0" aria-pressed="false">
+            B:
+            <p class="box2"></p>
+        </div>
+
+        <div class="box1" role="button" tabindex="0" aria-pressed="false">
+            C:
+            <p class="box2"></p>
+        </div>
+
+    </div>
+
+    <!-- NEXT BUTTON -->
+
+    <button id="nxt" class="nxt" type="button">
+        Next Question
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

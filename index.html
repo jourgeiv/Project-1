@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jourge | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name" />
+  <style>
+    :root {
+      --bg: #fafaf7;
+      
+      --surface: #ffffff;
+      --text: #1f2430;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-soft: #eef0ff;
+      --border: #e7e7e2;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1100px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(185, 212, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav ul a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+
+    }
+
+    .hero .hello {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero p.desc {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 8px 0 8px 16px;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .quote span {
+      display: block;
+      font-style: normal;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 50% 50% 50% 12%;
+      border: 6px solid var(--surface);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    /* About */
+    .about {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+      padding: 40px;
+      border: 1px solid azure;
+    }
+
+    .about p {
+      max-width: 720px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    /* Gallery collage */
+    .collage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      aspect-ratio: 584 / 328;
+    }
+
+    .collage figure {
+      position: absolute;
+      box-sizing: border-box;
+      padding: 5px;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s, z-index 0s;
+    }
+
+    .collage figure:hover {
+      transform: scale(1.05);
+      z-index: 5;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #111;
+    }
+
+    /* Positions (percent of the collage box) */
+    .collage .c1 {
+      left: 9%;
+      top: 9.1%;
+
+      height: 15.9%;
+    }
+
+    .collage .c2 {
+      left: 24.3%;
+      top: 2.1%;
+      width: 13.4%;
+      height: 14.9%;
+    }
+
+    .collage .c3 {
+      left: 39.0%;
+      top: 2.1%;
+      width: 26.7%;
+      height: 60.1%;
+    }
+
+    .collage .c4 {
+      left: 67.1%;
+      top: 1%;
+      width: 20.2%;
+      height: 22.5%;
+    }
+
+    .collage .c5 {
+      left: 67.1%;
+      top: 25.6%;
+      width: 31.8%;
+      height: 36.6%;
+    }
+
+    .collage .c6 {
+      left: 4.3%;
+      top: 27.4%;
+      width: 19.2%;
+      height: 15.2%;
+    }
+
+    .collage .c7 {
+      left: 24.7%;
+      top: 19.8%;
+      width: 13.0%;
+      height: 22.9%;
+    }
+
+    .collage .c8 {
+      left: 1.2%;
+      top: 44.8%;
+      width: 11.1%;
+      height: 23.2%;
+    }
+
+    .collage .c9 {
+      left: 13.7%;
+      top: 45.4%;
+      width: 24.0%;
+      height: 36.9%;
+    }
+
+    .collage .c10 {
+      left: 39.0%;
+      top: 64.6%;
+      width: 18.8%;
+      height: 33.5%;
+    }
+
+    .collage .c11 {
+      left: 59.1%;
+      top: 64.9%;
+      width: 13.9%;
+      height: 28.0%;
+    }
+
+    .collage .c12 {
+      left: 74.5%;
+      top: 65.2%;
+      width: 16.4%;
+      height: 17.1%;
+    }
+
+    /* Projects */
+    .projects-bg {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    .card .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card .link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card .link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #161a23;
+      color: #cfd3dc;
+      padding: 56px 0 28px;
+      text-align: center;
+    }
+
+    footer h2 {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    footer .tagline {
+      margin-bottom: 24px;
+      color: #9aa1b0;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .socials a {
+      border: 1px solid #323847;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .socials a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .credits {
+      border-top: 1px solid #272c39;
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #8a91a1;
+      flex-wrap: wrap;
+    }
+
+    .credits a {
+      color: #b9bfff;
+      text-decoration: underline;
+    }
+
+    .govlogo img {
+      display: initial;
+      width: 20%;
+      padding: 20px;
+      margin: auto;
+
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-img {
+        max-width: 360px;
+        margin-inline: auto;
+        order: -1;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .collage {
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .collage figure {
+        position: static;
+        width: auto !important;
+        height: 170px !important;
+      }
+
+      nav ul {
+        gap: 14px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <a href="#home" class="logo">Jourge Daniel D. Rosal</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div>
+        <p class="hello">Hi, I'm</p>
+        <h1>Hon. Jourge Daniel</h1>
+        <p class="desc">
+          A student who has a greate passion in teaching
+        </p>
+        <blockquote class="quote">
+          argumentum ad ignorantiam
+          <span>-Jourge</span>
+        </blockquote>
+        <a href="#projects" class="btn">See my projects</a>
+      </div>
+      <!-- Replace the src below with your own photo, e.g. images/me.jpg -->
+      <img class="hero-img" src="Asset/jourge.jpg" alt="Portrait of Your Name" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">A little bit about who I am.</p>
+      <p>
+        Hello! I'm Your Jourge Daniel, a Grade 12 student from Quirino High School, Quezon City.
+        I got into coding because I enjoy turning ideas into things people can click,
+        play with, and use.
+      </p>
+      <p>
+        When I'm not coding, 'I do Reading, Learing new Languege, and exposing my self in Politics'.
+        I'm always looking for new projects, new friends, and new things to learn.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Memories</h2>
+      <p class="section-sub">School moments and photos I like to share.</p>
+      <!-- Replace each src with your own pictures, e.g. images/school1.jpg -->
+      <div class="collage">
+        <figure class="c1"><img src="Asset/Collage/1.jpg" alt="Photo 1" loading="lazy" /></figure>
+        <figure class="c2"><img src="Asset/Collage/DSC_0125.JPG" alt="Photo 2" loading="lazy" /></figure>
+        <figure class="c3"><img src="Asset/Collage/DSC_0448.JPG" alt="Photo 3" loading="lazy" /></figure>
+        <figure class="c4"><img src="Asset/Collage/DSC_0340.JPG" alt="Photo 4" loading="lazy" /></figure>
+        <figure class="c5"><img src="Asset/Collage/1.jpg" alt="Photo 5" loading="lazy" /></figure>
+        <figure class="c6"><img src="Asset/Collage/DSC_0497.JPG" alt="Photo 6" loading="lazy" /></figure>
+        <figure class="c7"><img src="Asset/Collage/DSC_0108.JPG" alt="Photo 7" loading="lazy" /></figure>
+        <figure class="c8"><img src="Asset/Collage/DSC_0123.JPG" alt="Photo 8" loading="lazy" /></figure>
+        <figure class="c9"><img src="Asset/Collage/2.jpg" alt="Photo 9" loading="lazy" /></figure>
+        <figure class="c10"><img src="Asset/Collage/DSC_0393.JPG" alt="Photo 11" loading="lazy" /></figure>
+        <figure class="c11"><img src="Asset/Collage/DSC_0060.JPG" alt="Photo 10" loading="lazy" /></figure>
+        <figure class="c12"><img src="Asset/Collage/DSC_0309 - Copy.JPG" alt="Photo 12" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects-bg" id="projects">
+    <div class="container">
+      <h2 class="section-title">Skills &amp; Projects</h2>
+      <p class="section-sub">Things I've built while learning. Click a card to open the project.</p>
+      <div class="cards">
+
+        <article class="card">
+          <!-- Replace the src with a screenshot of your project, e.g. images/ecommerce.jpg -->
+          <img class="thumb" src="https://picsum.photos/seed/ecommerce/640/360" alt="E-commerce project preview"
+            loading="lazy" />
+          <h3>E-commerce</h3>
+          <p>A simple online store with a product list, shopping cart, and checkout flow. Built to practice layouts and
+            working with data.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <!-- Replace # with your project link -->
+          <a class="link" href="Ecommerce/index.html" target="_blank" rel="noopener">View project →</a>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="https://picsum.photos/seed/flagsearcher/640/360" alt="Flag Searcher project preview"
+            loading="lazy" />
+          <h3>Flag Searcher</h3>
+          <p>Search any country and instantly see its flag and details. A fun way to practice APIs and search filtering.
+          </p>
+          <div class="tags"><span>JavaScript</span><span>API</span><span>Search</span></div>
+          <a class="link" href="Flag_search/FlagSearcher_index.html" target="_blank" rel="noopener">View
+            project →</a>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="https://picsum.photos/seed/popquiz/640/360" alt="Pop Quiz project preview"
+            loading="lazy" />
+          <h3>Pop Quiz</h3>
+          <p>A multiple-choice quiz game with a score tracker and instant feedback. Great for testing your knowledge.
+          </p>
+          <div class="tags"><span>JavaScript</span><span>Logic</span><span>UI</span></div>
+          <a class="link" href="mini-games/index.html" target="_blank" rel="noopener">View project →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <h2>Let's connect</h2>
+      <p class="tagline">Find me on social media or send me an email.</p>
+      <div class="socials">
+        <!-- Replace the # links with your own profiles -->
+        <a href="https://www.instagram.com/jourge_emperoriv/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#" target="_blank" rel="noopener">Facebook</a>
+        <a href="jourgerdrosal1234@gmail.com">Email</a>
+      </div>
+      <div class="credits">
+        <p>© <span id="year"></span> Your Name. All rights reserved.</p>
+        <p>Created with ❤️ Credits to:Jourge Daniel D. Rosal</p>
+      </div>
+      <div class="govlogo">
+        <Img src="Asset/Govlogo/Hi-Res-BAGONG-PILIPINAS-LOGO.png">
+        <img src="Asset/Govlogo/qcdiv.png">
+        <img src="Asset/Govlogo/Department_of_Education_(DepEd).svg">
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Show the current year in the footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
