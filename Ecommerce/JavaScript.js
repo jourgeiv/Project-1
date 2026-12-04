@@ -17,6 +17,32 @@ const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
 const checkoutForm = document.getElementById("checkout-form");
 const checkoutMessage = document.getElementById("checkout-message");
+const menuToggle = document.getElementById("menu-toggle");
+const navbar = document.getElementById("navbar");
+
+if (menuToggle && navbar) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navbar.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    navbar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navbar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+        });
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            navbar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+        }
+    });
+}
 
 function formatPrice(price) {
     return `Php ${price.toLocaleString("en-PH")}`;
