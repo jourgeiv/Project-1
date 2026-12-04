@@ -444,7 +444,7 @@ body {
     justify-content: center;
     align-items: flex-start;
     text-align: center;
-    background-image: url(Image/box/1.jpg);
+    background-image: url(image/box/1.jpg);
     min-width: 30%;
     height: 30vh;
     background-size: cover;
@@ -460,7 +460,7 @@ body {
     justify-content: center;
     align-items: flex-start;
     text-align: center;
-    background-image: url(Image/box/2.jpg);
+    background-image: url(image/box/2.jpg);
     min-width: 30%;
     height: 30vh;
     background-size: cover;
@@ -476,7 +476,7 @@ body {
     justify-content: center;
     align-items: flex-start;
     text-align: center;
-    background-image: url(Image/box/3.jpg);
+    background-image: url(image/box/3.jpg);
     min-width: 30%;
     height: 30vh;
     background-size: cover;
